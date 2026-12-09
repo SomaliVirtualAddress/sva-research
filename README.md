@@ -16,17 +16,22 @@ BN-HWA-JMBJ WPMF LJ
 | `packages/sva-core` | The algorithm: encode, decode, neighbours, grid cells, precision, step-by-step explain. No runtime dependencies. | 5 ✅ |
 | `docs/` | 19 documents: the algorithm spec, alphabet, precision analysis, decisions, plans | 3 ✅ |
 | `docs/reference/sva_reference.py` | Independent Python reference used to cross-check the TypeScript | 2 ✅ |
-| `apps/web` | Next.js map explorer and research dashboard | 6 |
-| `data/` | Processed OCHA boundaries and abbreviation table | 6 |
+| `apps/web` | Next.js map explorer and research dashboard (Leaflet, OpenLayers, MapLibre, Mapbox) | 6 ✅ |
+| `data/build_data.py` | Builds boundary GeoJSON + abbreviations from OCHA data (output committed) | 6 ✅ |
 
 ## Quick start
 
 ```bash
 npm install
-npm test            # unit, property and cross-language tests
+npm run dev         # builds @sva/core, then starts the app at http://localhost:3000
+npm test            # algorithm + admin lookup tests
 npm run typecheck
-npm run build       # emits packages/sva-core/dist
+npm run build       # production build of the core package and the app
 ```
+
+Optional: Mapbox. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_MAPBOX_TOKEN`.
+
+Rebuilding the boundary data (only needed if the OCHA source changes): `pip install shapely`, then `python data/build_data.py <path to somali-administrative-map/public/data>`.
 
 Deeper property testing (1 million random points per property):
 

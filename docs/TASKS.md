@@ -22,18 +22,22 @@
 - [x] Cross-language check vs Python reference
 
 ## Phase 6 — Map integration
-- [ ] Next.js + shadcn/ui scaffold, themes, settings store with URL sync
-- [ ] Data build: geometry repair, `SO22-UNSPEC`, `abbreviations.json`
-- [ ] Admin lookup (B1–B5) + tests
-- [ ] Scene layer
-- [ ] MapLibre engine
-- [ ] OpenLayers engine
-- [ ] Leaflet engine
-- [ ] Mapbox engine (token-gated)
-- [ ] Grid layer with viewport cap
-- [ ] Popup with copy buttons
-- [ ] Zoom fades and label collision
-- [ ] Research pages
+- [x] Next.js scaffold, Base UI controls in shadcn style, light/dark themes, settings store (saved in the browser; URL sync deferred)
+- [x] Data build: geometry repair, `SO22-UNSPEC`, `abbreviations.json`
+- [x] Admin lookup (B1–B5) + tests
+- [x] Scene layer
+- [x] MapLibre engine
+- [x] OpenLayers engine
+- [x] Leaflet engine
+- [x] Mapbox engine (token-gated)
+- [x] Grid layer with viewport cap
+- [x] Popup with copy buttons
+- [x] Zoom fades and label collision
+- [x] Research pages
+
+## Phase 6 — follow-ups
+- [ ] Verify the Mapbox engine with a real token (not testable without one)
+- [ ] Dark map palette (UI theme is dark-aware; map layers use the light palette)
 
 ## Phase 7 — Evaluation
 - [ ] Global + boundary test runs

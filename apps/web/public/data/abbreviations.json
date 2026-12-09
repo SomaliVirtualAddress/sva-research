@@ -1,0 +1,843 @@
+{
+ "dataVersion": "OCHA COD-AB Somalia v3 (2025-01-08)",
+ "regions": [
+  {
+   "pcode": "SO11",
+   "code": "AW",
+   "name": "Awdal",
+   "datasetName": "Awdal"
+  },
+  {
+   "pcode": "SO12",
+   "code": "WG",
+   "name": "Woqooyi Galbeed",
+   "datasetName": "Woqooyi Galbeed"
+  },
+  {
+   "pcode": "SO13",
+   "code": "TG",
+   "name": "Togdheer",
+   "datasetName": "Togdheer"
+  },
+  {
+   "pcode": "SO14",
+   "code": "SL",
+   "name": "Sool",
+   "datasetName": "Sool"
+  },
+  {
+   "pcode": "SO15",
+   "code": "SN",
+   "name": "Sanaag",
+   "datasetName": "Sanaag"
+  },
+  {
+   "pcode": "SO16",
+   "code": "BR",
+   "name": "Bari",
+   "datasetName": "Bari"
+  },
+  {
+   "pcode": "SO17",
+   "code": "NG",
+   "name": "Nugaal",
+   "datasetName": "Nugaal"
+  },
+  {
+   "pcode": "SO18",
+   "code": "MD",
+   "name": "Mudug",
+   "datasetName": "Mudug"
+  },
+  {
+   "pcode": "SO19",
+   "code": "GL",
+   "name": "Galgaduud",
+   "datasetName": "Galgaduud"
+  },
+  {
+   "pcode": "SO20",
+   "code": "HR",
+   "name": "Hiraan",
+   "datasetName": "Hiraan"
+  },
+  {
+   "pcode": "SO21",
+   "code": "SD",
+   "name": "Shabeellaha Dhexe",
+   "datasetName": "Middle Shabelle"
+  },
+  {
+   "pcode": "SO22",
+   "code": "BN",
+   "name": "Banadir",
+   "datasetName": "Banadir"
+  },
+  {
+   "pcode": "SO23",
+   "code": "SH",
+   "name": "Shabeellaha Hoose",
+   "datasetName": "Lower Shabelle"
+  },
+  {
+   "pcode": "SO24",
+   "code": "BY",
+   "name": "Bay",
+   "datasetName": "Bay"
+  },
+  {
+   "pcode": "SO25",
+   "code": "BK",
+   "name": "Bakool",
+   "datasetName": "Bakool"
+  },
+  {
+   "pcode": "SO26",
+   "code": "GD",
+   "name": "Gedo",
+   "datasetName": "Gedo"
+  },
+  {
+   "pcode": "SO27",
+   "code": "JD",
+   "name": "Jubbada Dhexe",
+   "datasetName": "Middle Juba"
+  },
+  {
+   "pcode": "SO28",
+   "code": "JH",
+   "name": "Jubbada Hoose",
+   "datasetName": "Lower Juba"
+  }
+ ],
+ "districts": [
+  {
+   "pcode": "SO1101",
+   "sourcePcode": "SO1101",
+   "code": "BOR",
+   "name": "Borama",
+   "regionPcode": "SO11",
+   "regionCode": "AW"
+  },
+  {
+   "pcode": "SO1102",
+   "sourcePcode": "SO1102",
+   "code": "BAK",
+   "name": "Baki",
+   "regionPcode": "SO11",
+   "regionCode": "AW"
+  },
+  {
+   "pcode": "SO1103",
+   "sourcePcode": "SO1103",
+   "code": "LUG",
+   "name": "Lughaye",
+   "regionPcode": "SO11",
+   "regionCode": "AW"
+  },
+  {
+   "pcode": "SO1104",
+   "sourcePcode": "SO1104",
+   "code": "ZEY",
+   "name": "Zeylac",
+   "regionPcode": "SO11",
+   "regionCode": "AW"
+  },
+  {
+   "pcode": "SO1201",
+   "sourcePcode": "SO1201",
+   "code": "HAR",
+   "name": "Hargeysa",
+   "regionPcode": "SO12",
+   "regionCode": "WG"
+  },
+  {
+   "pcode": "SO1202",
+   "sourcePcode": "SO1202",
+   "code": "BER",
+   "name": "Berbera",
+   "regionPcode": "SO12",
+   "regionCode": "WG"
+  },
+  {
+   "pcode": "SO1203",
+   "sourcePcode": "SO1203",
+   "code": "GEB",
+   "name": "Gebiley",
+   "regionPcode": "SO12",
+   "regionCode": "WG"
+  },
+  {
+   "pcode": "SO1301",
+   "sourcePcode": "SO1301",
+   "code": "BUR",
+   "name": "Burco",
+   "regionPcode": "SO13",
+   "regionCode": "TG"
+  },
+  {
+   "pcode": "SO1302",
+   "sourcePcode": "SO1302",
+   "code": "BUU",
+   "name": "Buuhoodle",
+   "regionPcode": "SO13",
+   "regionCode": "TG"
+  },
+  {
+   "pcode": "SO1303",
+   "sourcePcode": "SO1303",
+   "code": "OWD",
+   "name": "Owdweyne",
+   "regionPcode": "SO13",
+   "regionCode": "TG"
+  },
+  {
+   "pcode": "SO1304",
+   "sourcePcode": "SO1304",
+   "code": "SHE",
+   "name": "Sheikh",
+   "regionPcode": "SO13",
+   "regionCode": "TG"
+  },
+  {
+   "pcode": "SO1401",
+   "sourcePcode": "SO1401",
+   "code": "LAC",
+   "name": "Laas Caanood",
+   "regionPcode": "SO14",
+   "regionCode": "SL"
+  },
+  {
+   "pcode": "SO1402",
+   "sourcePcode": "SO1402",
+   "code": "CAY",
+   "name": "Caynabo",
+   "regionPcode": "SO14",
+   "regionCode": "SL"
+  },
+  {
+   "pcode": "SO1403",
+   "sourcePcode": "SO1403",
+   "code": "TAL",
+   "name": "Taleex",
+   "regionPcode": "SO14",
+   "regionCode": "SL"
+  },
+  {
+   "pcode": "SO1404",
+   "sourcePcode": "SO1404",
+   "code": "XUD",
+   "name": "Xudun",
+   "regionPcode": "SO14",
+   "regionCode": "SL"
+  },
+  {
+   "pcode": "SO1501",
+   "sourcePcode": "SO1501",
+   "code": "CEE",
+   "name": "Ceerigaabo",
+   "regionPcode": "SO15",
+   "regionCode": "SN"
+  },
+  {
+   "pcode": "SO1502",
+   "sourcePcode": "SO1502",
+   "code": "CEA",
+   "name": "Ceel Afweyn",
+   "regionPcode": "SO15",
+   "regionCode": "SN"
+  },
+  {
+   "pcode": "SO1503",
+   "sourcePcode": "SO1503",
+   "code": "LAA",
+   "name": "Laasqoray",
+   "regionPcode": "SO15",
+   "regionCode": "SN"
+  },
+  {
+   "pcode": "SO1601",
+   "sourcePcode": "SO1601",
+   "code": "BOS",
+   "name": "Bossaso",
+   "regionPcode": "SO16",
+   "regionCode": "BR"
+  },
+  {
+   "pcode": "SO1602",
+   "sourcePcode": "SO1602",
+   "code": "BAN",
+   "name": "Bandarbeyla",
+   "regionPcode": "SO16",
+   "regionCode": "BR"
+  },
+  {
+   "pcode": "SO1603",
+   "sourcePcode": "SO1603",
+   "code": "CAL",
+   "name": "Caluula",
+   "regionPcode": "SO16",
+   "regionCode": "BR"
+  },
+  {
+   "pcode": "SO1604",
+   "sourcePcode": "SO1604",
+   "code": "ISK",
+   "name": "Iskushuban",
+   "regionPcode": "SO16",
+   "regionCode": "BR"
+  },
+  {
+   "pcode": "SO1605",
+   "sourcePcode": "SO1605",
+   "code": "QAN",
+   "name": "Qandala",
+   "regionPcode": "SO16",
+   "regionCode": "BR"
+  },
+  {
+   "pcode": "SO1606",
+   "sourcePcode": "SO1606",
+   "code": "QAR",
+   "name": "Qardho",
+   "regionPcode": "SO16",
+   "regionCode": "BR"
+  },
+  {
+   "pcode": "SO1701",
+   "sourcePcode": "SO1701",
+   "code": "GAR",
+   "name": "Garoowe",
+   "regionPcode": "SO17",
+   "regionCode": "NG"
+  },
+  {
+   "pcode": "SO1702",
+   "sourcePcode": "SO1702",
+   "code": "BUR",
+   "name": "Burtinle",
+   "regionPcode": "SO17",
+   "regionCode": "NG"
+  },
+  {
+   "pcode": "SO1703",
+   "sourcePcode": "SO1703",
+   "code": "EYL",
+   "name": "Eyl",
+   "regionPcode": "SO17",
+   "regionCode": "NG"
+  },
+  {
+   "pcode": "SO1801",
+   "sourcePcode": "SO1801",
+   "code": "GAA",
+   "name": "Gaalkacyo",
+   "regionPcode": "SO18",
+   "regionCode": "MD"
+  },
+  {
+   "pcode": "SO1802",
+   "sourcePcode": "SO1802",
+   "code": "GAL",
+   "name": "Galdogob",
+   "regionPcode": "SO18",
+   "regionCode": "MD"
+  },
+  {
+   "pcode": "SO1803",
+   "sourcePcode": "SO1803",
+   "code": "HOB",
+   "name": "Hobyo",
+   "regionPcode": "SO18",
+   "regionCode": "MD"
+  },
+  {
+   "pcode": "SO1804",
+   "sourcePcode": "SO1804",
+   "code": "JAR",
+   "name": "Jariiban",
+   "regionPcode": "SO18",
+   "regionCode": "MD"
+  },
+  {
+   "pcode": "SO1805",
+   "sourcePcode": "SO1805",
+   "code": "XAR",
+   "name": "Xarardheere",
+   "regionPcode": "SO18",
+   "regionCode": "MD"
+  },
+  {
+   "pcode": "SO1901",
+   "sourcePcode": "SO1901",
+   "code": "DHU",
+   "name": "Dhuusamarreeb",
+   "regionPcode": "SO19",
+   "regionCode": "GL"
+  },
+  {
+   "pcode": "SO1902",
+   "sourcePcode": "SO1902",
+   "code": "CAB",
+   "name": "Cabudwaaq",
+   "regionPcode": "SO19",
+   "regionCode": "GL"
+  },
+  {
+   "pcode": "SO1903",
+   "sourcePcode": "SO1903",
+   "code": "CAD",
+   "name": "Cadaado",
+   "regionPcode": "SO19",
+   "regionCode": "GL"
+  },
+  {
+   "pcode": "SO1904",
+   "sourcePcode": "SO1904",
+   "code": "CEB",
+   "name": "Ceel Buur",
+   "regionPcode": "SO19",
+   "regionCode": "GL"
+  },
+  {
+   "pcode": "SO1905",
+   "sourcePcode": "SO1905",
+   "code": "CED",
+   "name": "Ceel Dheer",
+   "regionPcode": "SO19",
+   "regionCode": "GL"
+  },
+  {
+   "pcode": "SO2001",
+   "sourcePcode": "SO2001",
+   "code": "BEW",
+   "name": "Belet Weyne",
+   "regionPcode": "SO20",
+   "regionCode": "HR"
+  },
+  {
+   "pcode": "SO2002",
+   "sourcePcode": "SO2002",
+   "code": "BUB",
+   "name": "Bulo Burto",
+   "regionPcode": "SO20",
+   "regionCode": "HR"
+  },
+  {
+   "pcode": "SO2003",
+   "sourcePcode": "SO2003",
+   "code": "JAL",
+   "name": "Jalalaqsi",
+   "regionPcode": "SO20",
+   "regionCode": "HR"
+  },
+  {
+   "pcode": "SO2101",
+   "sourcePcode": "SO2101",
+   "code": "JOW",
+   "name": "Jowhar",
+   "regionPcode": "SO21",
+   "regionCode": "SD"
+  },
+  {
+   "pcode": "SO2102",
+   "sourcePcode": "SO2102",
+   "code": "ADY",
+   "name": "Adan Yabaal",
+   "regionPcode": "SO21",
+   "regionCode": "SD"
+  },
+  {
+   "pcode": "SO2103",
+   "sourcePcode": "SO2103",
+   "code": "BAL",
+   "name": "Balcad",
+   "regionPcode": "SO21",
+   "regionCode": "SD"
+  },
+  {
+   "pcode": "SO2104",
+   "sourcePcode": "SO2104",
+   "code": "CAD",
+   "name": "Cadale",
+   "regionPcode": "SO21",
+   "regionCode": "SD"
+  },
+  {
+   "pcode": "SO2201",
+   "sourcePcode": "SO2201",
+   "code": "BON",
+   "name": "Bondhere",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2202",
+   "sourcePcode": "SO2202",
+   "code": "CAB",
+   "name": "Cabdulasis",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2203",
+   "sourcePcode": "SO2203",
+   "code": "DAY",
+   "name": "Daynile",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2204",
+   "sourcePcode": "SO2204",
+   "code": "DHA",
+   "name": "Dharkenley",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2205",
+   "sourcePcode": "SO2205",
+   "code": "HAJ",
+   "name": "Hamar Jabjab",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2206",
+   "sourcePcode": "SO2206",
+   "code": "HAW",
+   "name": "Hamar Weyne",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2207",
+   "sourcePcode": "SO2207",
+   "code": "HWA",
+   "name": "Hawl Wadaag",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2208",
+   "sourcePcode": "SO2208",
+   "code": "HEL",
+   "name": "Heliwa",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2209",
+   "sourcePcode": "SO2209",
+   "code": "HOD",
+   "name": "Hodan",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2210",
+   "sourcePcode": "SO2210",
+   "code": "KAH",
+   "name": "Kahda",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2211",
+   "sourcePcode": "SO2211",
+   "code": "KAR",
+   "name": "Karaan",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2212",
+   "sourcePcode": "SO2212",
+   "code": "SHA",
+   "name": "Shangaani",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2213",
+   "sourcePcode": "SO2213",
+   "code": "SHI",
+   "name": "Shibis",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2214",
+   "sourcePcode": "SO2214",
+   "code": "WAA",
+   "name": "Waaberi",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2215",
+   "sourcePcode": "SO2215",
+   "code": "WAD",
+   "name": "Wadajir (Medina)",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2216",
+   "sourcePcode": "SO2216",
+   "code": "WAR",
+   "name": "Wardhigley",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2217",
+   "sourcePcode": "SO2217",
+   "code": "YAA",
+   "name": "Yaaqshid",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO22-UNSPEC",
+   "sourcePcode": "Unspecified",
+   "code": "GUB",
+   "name": "Gubadley",
+   "regionPcode": "SO22",
+   "regionCode": "BN"
+  },
+  {
+   "pcode": "SO2301",
+   "sourcePcode": "SO2301",
+   "code": "MAR",
+   "name": "Marka",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2302",
+   "sourcePcode": "SO2302",
+   "code": "AFG",
+   "name": "Afgooye",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2303",
+   "sourcePcode": "SO2303",
+   "code": "BAR",
+   "name": "Baraawe",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2304",
+   "sourcePcode": "SO2304",
+   "code": "KUR",
+   "name": "Kurtunwaarey",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2305",
+   "sourcePcode": "SO2305",
+   "code": "QOR",
+   "name": "Qoryooley",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2306",
+   "sourcePcode": "SO2306",
+   "code": "SAB",
+   "name": "Sablaale",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2307",
+   "sourcePcode": "SO2307",
+   "code": "WAW",
+   "name": "Wanla Weyn",
+   "regionPcode": "SO23",
+   "regionCode": "SH"
+  },
+  {
+   "pcode": "SO2401",
+   "sourcePcode": "SO2401",
+   "code": "BAY",
+   "name": "Baydhaba",
+   "regionPcode": "SO24",
+   "regionCode": "BY"
+  },
+  {
+   "pcode": "SO2402",
+   "sourcePcode": "SO2402",
+   "code": "BUH",
+   "name": "Buur Hakaba",
+   "regionPcode": "SO24",
+   "regionCode": "BY"
+  },
+  {
+   "pcode": "SO2403",
+   "sourcePcode": "SO2403",
+   "code": "DII",
+   "name": "Diinsoor",
+   "regionPcode": "SO24",
+   "regionCode": "BY"
+  },
+  {
+   "pcode": "SO2404",
+   "sourcePcode": "SO2404",
+   "code": "QAD",
+   "name": "Qansax Dheere",
+   "regionPcode": "SO24",
+   "regionCode": "BY"
+  },
+  {
+   "pcode": "SO2501",
+   "sourcePcode": "SO2501",
+   "code": "XUD",
+   "name": "Xudur",
+   "regionPcode": "SO25",
+   "regionCode": "BK"
+  },
+  {
+   "pcode": "SO2502",
+   "sourcePcode": "SO2502",
+   "code": "CEB",
+   "name": "Ceel Barde",
+   "regionPcode": "SO25",
+   "regionCode": "BK"
+  },
+  {
+   "pcode": "SO2503",
+   "sourcePcode": "SO2503",
+   "code": "TAY",
+   "name": "Tayeeglow",
+   "regionPcode": "SO25",
+   "regionCode": "BK"
+  },
+  {
+   "pcode": "SO2504",
+   "sourcePcode": "SO2504",
+   "code": "WAA",
+   "name": "Waajid",
+   "regionPcode": "SO25",
+   "regionCode": "BK"
+  },
+  {
+   "pcode": "SO2505",
+   "sourcePcode": "SO2505",
+   "code": "RAD",
+   "name": "Rab Dhuure",
+   "regionPcode": "SO25",
+   "regionCode": "BK"
+  },
+  {
+   "pcode": "SO2601",
+   "sourcePcode": "SO2601",
+   "code": "GAR",
+   "name": "Garbahaarey",
+   "regionPcode": "SO26",
+   "regionCode": "GD"
+  },
+  {
+   "pcode": "SO2602",
+   "sourcePcode": "SO2602",
+   "code": "BAA",
+   "name": "Baardheere",
+   "regionPcode": "SO26",
+   "regionCode": "GD"
+  },
+  {
+   "pcode": "SO2603",
+   "sourcePcode": "SO2603",
+   "code": "BEX",
+   "name": "Belet Xaawo",
+   "regionPcode": "SO26",
+   "regionCode": "GD"
+  },
+  {
+   "pcode": "SO2604",
+   "sourcePcode": "SO2604",
+   "code": "CEW",
+   "name": "Ceel Waaq",
+   "regionPcode": "SO26",
+   "regionCode": "GD"
+  },
+  {
+   "pcode": "SO2605",
+   "sourcePcode": "SO2605",
+   "code": "DOO",
+   "name": "Doolow",
+   "regionPcode": "SO26",
+   "regionCode": "GD"
+  },
+  {
+   "pcode": "SO2606",
+   "sourcePcode": "SO2606",
+   "code": "LUU",
+   "name": "Luuq",
+   "regionPcode": "SO26",
+   "regionCode": "GD"
+  },
+  {
+   "pcode": "SO2701",
+   "sourcePcode": "SO2701",
+   "code": "BUA",
+   "name": "Bu'aale",
+   "regionPcode": "SO27",
+   "regionCode": "JD"
+  },
+  {
+   "pcode": "SO2702",
+   "sourcePcode": "SO2702",
+   "code": "JIL",
+   "name": "Jilib",
+   "regionPcode": "SO27",
+   "regionCode": "JD"
+  },
+  {
+   "pcode": "SO2703",
+   "sourcePcode": "SO2703",
+   "code": "SAA",
+   "name": "Saakow",
+   "regionPcode": "SO27",
+   "regionCode": "JD"
+  },
+  {
+   "pcode": "SO2801",
+   "sourcePcode": "SO2801",
+   "code": "KIS",
+   "name": "Kismaayo",
+   "regionPcode": "SO28",
+   "regionCode": "JH"
+  },
+  {
+   "pcode": "SO2802",
+   "sourcePcode": "SO2802",
+   "code": "AFM",
+   "name": "Afmadow",
+   "regionPcode": "SO28",
+   "regionCode": "JH"
+  },
+  {
+   "pcode": "SO2803",
+   "sourcePcode": "SO2803",
+   "code": "BAD",
+   "name": "Badhaadhe",
+   "regionPcode": "SO28",
+   "regionCode": "JH"
+  },
+  {
+   "pcode": "SO2804",
+   "sourcePcode": "SO2804",
+   "code": "JAM",
+   "name": "Jamaame",
+   "regionPcode": "SO28",
+   "regionCode": "JH"
+  }
+ ]
+}
