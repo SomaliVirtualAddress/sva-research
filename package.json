@@ -1,0 +1,12 @@
+{
+  "name": "sva-research",
+  "private": true,
+  "description": "Somali Virtual Address (SVA) geocoding algorithm R&D",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "npm run test --workspace @sva/core",
+    "typecheck": "npm run typecheck --workspace @sva/core",
+    "build": "npm run build --workspace @sva/core"
+  },
+  "engines": { "node": ">=20" }
+}
