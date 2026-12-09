@@ -56,7 +56,7 @@ export interface SettingsState {
 
 export const DEFAULTS = {
   engine: 'maplibre' as EngineId,
-  basemap: 'positron' as BasemapId,
+  basemap: 'osm' as BasemapId,
   theme: 'system' as ThemeId,
   length: 10 as CodeLength,
   display: 'full' as const,

@@ -24,3 +24,4 @@
 | D20 | 2026-12-09 | Boundary data built in Python (Shapely `make_valid`) and committed to `apps/web/public/data` | Repair in JS at runtime | Correct repair of the 3 invalid districts; no build step needed to run the app |
 | D21 | 2026-12-09 | Grid draws the finest length ≤ the selected one with cells ≥ 10 px and ≤ 2,000 cells in view | Always the selected length | Prevents unreadable or slow grids when zoomed out |
 | D22 | 2026-12-09 | TypeScript pinned to 5.9 in both packages | TypeScript 7 | ESLint's TypeScript tooling does not support 7 yet |
+| D23 | 2026-12-09 | Default basemap is OpenStreetMap; CARTO only with `NEXT_PUBLIC_CARTO_KEY` | CARTO Positron by default | CARTO now requires an API key and watermarks keyless tiles |

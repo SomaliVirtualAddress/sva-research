@@ -3,6 +3,7 @@
 import { CODE_LENGTHS, type CodeLength } from '@sva/core';
 import { ENGINES, MAPBOX_TOKEN, useSettings, type BasemapId, type EngineId, type ThemeId, type Toggles, type Visual } from '@/lib/settings';
 import { Button, Panel, Segmented, Slider, Switch } from './ui';
+import { CARTO_KEY } from './map/types';
 
 const SIZES: Record<CodeLength, string> = {
   2: '716 km × 1,431 km', 4: '25.6 km × 51.1 km', 6: '913 m × 1.8 km', 8: '32.6 m × 65.2 m', 9: '8.15 m × 9.31 m', 10: '2.04 m × 1.33 m', 11: '0.51 m × 0.19 m',
@@ -50,7 +51,7 @@ export function SettingsScreen() {
             </label>
             <label className="mb-3 flex flex-col gap-1.5 text-sm text-ink-muted">Map style
               <select className={selectCls} value={s.basemap} onChange={(e) => s.set({ basemap: e.target.value as BasemapId })}>
-                <option value="positron">Light (CARTO Positron)</option><option value="osm">OpenStreetMap</option><option value="none">No basemap</option>
+                <option value="osm">OpenStreetMap</option><option value="positron" disabled={!CARTO_KEY}>Light (CARTO Positron){CARTO_KEY ? '' : ' (needs NEXT_PUBLIC_CARTO_KEY)'}</option><option value="none">No basemap</option>
               </select>
             </label>
             <label className="mb-2 flex flex-col gap-1.5 text-sm text-ink-muted">Theme

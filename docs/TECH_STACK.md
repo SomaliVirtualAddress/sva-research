@@ -15,9 +15,9 @@
 ## Environment variables
 ```
 NEXT_PUBLIC_MAPBOX_TOKEN=pk.xxxxx      # optional; Mapbox engine is disabled when missing
-NEXT_PUBLIC_MAPTILER_KEY=xxxxx         # optional; nicer vector basemap for MapLibre/OpenLayers
+NEXT_PUBLIC_CARTO_KEY=xxxxx            # optional; CARTO Positron style (free key, carto.com/basemaps/apikey)
 ```
-Without keys, all non-Mapbox engines fall back to OpenStreetMap raster tiles (respecting the OSM tile usage policy — fine for research, not for production traffic).
+Without keys, Leaflet, OpenLayers and MapLibre use OpenStreetMap raster tiles. CARTO basemaps now show an "API key required" watermark without a key, so they are off by default (respecting the OSM tile usage policy — fine for research, not for production traffic).
 
 ## Map libraries loaded client-side only
 Each engine is a `dynamic(() => import(...), { ssr: false })` component, so a page only downloads the library in use.

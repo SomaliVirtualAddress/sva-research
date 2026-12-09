@@ -6,7 +6,7 @@ import { decode, encode } from '@sva/core';
 import { loadBoundaries, lookupAdmin, type DistrictFC, type RegionFC, type AdminMatch } from '@/lib/admin';
 import { buildScene, type ViewState } from '@/lib/scene';
 import { useSettings, type EngineId } from '@/lib/settings';
-import type { EngineProps } from './types';
+import { effectiveBasemap, type EngineProps } from './types';
 
 const loading = () => <div className="absolute inset-0 grid place-items-center bg-surface-soft text-sm text-ink-muted">Loading map…</div>;
 // Each library touches `window` on import, so every engine is browser-only and loaded on demand.
@@ -81,7 +81,7 @@ export function MapView({ onViewInfo }: { onViewInfo?: (v: { note: string; zoom:
       scene={scene}
       toggles={s.toggles}
       visual={s.visual}
-      basemap={s.basemap}
+      basemap={effectiveBasemap(s.basemap)}
       initialView={s.view}
       onSelect={onSelect}
       onView={onView}

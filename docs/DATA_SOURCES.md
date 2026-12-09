@@ -28,7 +28,7 @@
 `hatched` (contested-area annotation — decision D9), capitals file (hand-curated, not from HDX) except optionally as map labels.
 
 ## 4. Basemaps
-OpenStreetMap raster tiles (© OpenStreetMap contributors, ODbL) by default; optional MapTiler / Mapbox styles when keys are present. Attribution shown on every map.
+OpenStreetMap raster tiles (© OpenStreetMap contributors, ODbL) by default; optional CARTO Positron (needs a free CARTO key) and Mapbox styles (needs a Mapbox token). Attribution shown on every map.
 
 ## 5. Reference algorithms studied
 Google Open Location Code (Apache-2.0) — studied for structure only; no code copied. Geohash and H3 reviewed as alternatives (see `DECISIONS.md`).

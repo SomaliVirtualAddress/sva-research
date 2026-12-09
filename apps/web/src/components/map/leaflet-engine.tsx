@@ -115,7 +115,7 @@ export default function LeafletEngine(props: EngineProps) {
     r.base = null;
     if (props.basemap !== 'none') {
       const b = RASTER[props.basemap];
-      r.base = L.tileLayer(b.tiles[0]!.replace('https://a.', 'https://{s}.'), { subdomains: 'abcd', maxNativeZoom: b.maxzoom, maxZoom: 23, attribution: b.attribution }).addTo(r.map);
+      r.base = L.tileLayer(b.tiles[0]!, { maxNativeZoom: b.maxzoom, maxZoom: 23, attribution: b.attribution }).addTo(r.map);
       r.base.bringToBack();
     }
   }, [props.basemap]);

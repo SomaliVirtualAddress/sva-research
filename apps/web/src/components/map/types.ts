@@ -27,9 +27,12 @@ export const MAP = {
   land: '#F4F6F9',
 };
 
+/** Optional: CARTO basemaps need a free key (carto.com/basemaps/apikey); without it tiles carry an "API key required" watermark. */
+export const CARTO_KEY = process.env.NEXT_PUBLIC_CARTO_KEY ?? '';
+
 export const RASTER: Record<Exclude<BasemapId, 'none'>, { tiles: string[]; attribution: string; maxzoom: number }> = {
   positron: {
-    tiles: ['a', 'b', 'c', 'd'].map((s) => `https://${s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png`),
+    tiles: [`https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=${encodeURIComponent(CARTO_KEY)}`],
     attribution: '© OpenStreetMap contributors © CARTO',
     maxzoom: 20,
   },
@@ -39,5 +42,8 @@ export const RASTER: Record<Exclude<BasemapId, 'none'>, { tiles: string[]; attri
     maxzoom: 19,
   },
 };
+
+/** The basemap actually used: CARTO falls back to OpenStreetMap when no key is configured. */
+export const effectiveBasemap = (b: BasemapId): BasemapId => (b === 'positron' && !CARTO_KEY ? 'osm' : b);
 
 export const highlightColor = (v: Visual) => (v.highlight === 'navy' ? MAP.selectedNavy : MAP.selected);
