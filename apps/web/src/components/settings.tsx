@@ -1,8 +1,13 @@
 'use client';
 
+import { useId } from 'react';
 import { CODE_LENGTHS, type CodeLength } from '@sva/core';
 import { ENGINES, MAPBOX_TOKEN, useSettings, type BasemapId, type EngineId, type ThemeId, type Toggles, type Visual } from '@/lib/settings';
-import { Button, Panel, Segmented, Slider, Switch } from './ui';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '@/components/ui/field';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { OptionGroup, SliderField, SwitchField } from './controls';
 import { CARTO_KEY } from './map/types';
 
 const SIZES: Record<CodeLength, string> = {
@@ -28,59 +33,106 @@ const SLIDERS: [keyof Visual, string, number, number, number, (x: number) => str
   ['regionLabelMax', 'Region labels hide above', 3, 12, 0.5, z],
   ['districtLabelMin', 'District labels show from', 3, 14, 0.5, z],
 ];
-const selectCls = 'min-h-11 w-full rounded border border-border-strong bg-surface px-2.5 text-base text-ink';
+
+type Item<T> = { value: T; label: string; disabled?: boolean };
+const ENGINE_ITEMS: Item<EngineId>[] = ENGINES.map((e) => ({
+  value: e.id,
+  label: `${e.name}${e.needsToken && !MAPBOX_TOKEN ? ' (needs token)' : ''}`,
+  disabled: e.needsToken && !MAPBOX_TOKEN,
+}));
+const BASEMAP_ITEMS: Item<BasemapId>[] = [
+  { value: 'osm', label: 'OpenStreetMap' },
+  { value: 'positron', label: `Light (CARTO Positron)${CARTO_KEY ? '' : ' (needs NEXT_PUBLIC_CARTO_KEY)'}`, disabled: !CARTO_KEY },
+  { value: 'none', label: 'No basemap' },
+];
+const THEME_ITEMS: Item<ThemeId>[] = [
+  { value: 'system', label: 'Match system' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+
+function SelectField<T extends string>({ label, value, items, onValueChange }: { label: string; value: T; items: Item<T>[]; onValueChange: (v: T) => void }) {
+  const id = useId();
+  return (
+    <Field>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Select items={items} value={value} onValueChange={(v) => v && onValueChange(v as T)}>
+        <SelectTrigger id={id} className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {items.map((i) => <SelectItem key={i.value} value={i.value} disabled={i.disabled}>{i.label}</SelectItem>)}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+}
 
 export function SettingsScreen() {
   const s = useSettings();
   return (
-    <div className="flex-1 bg-surface-soft">
+    <div className="flex-1 bg-muted/40">
       <div className="mx-auto w-full max-w-[1280px] px-6 pt-8 pb-12">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="mb-2 font-heading text-[44px] leading-[52px] font-bold tracking-[-0.015em]">Settings</h1>
-            <p className="text-lg text-ink-muted">Changes apply to the map immediately, are saved in this browser, and are kept when you switch map library. Zoom values use the MapLibre scale.</p>
+            <p className="text-lg text-muted-foreground">Changes apply to the map immediately, are saved in this browser, and are kept when you switch map library. Zoom values use the MapLibre scale.</p>
           </div>
-          <Button onClick={s.reset}>Reset to defaults</Button>
+          <Button variant="outline" onClick={s.reset}>Reset to defaults</Button>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(340px,1fr))] items-start gap-5">
-          <Panel title="Map">
-            <label className="mb-3 flex flex-col gap-1.5 text-sm text-ink-muted">Map library
-              <select className={selectCls} value={s.engine} onChange={(e) => s.set({ engine: e.target.value as EngineId })}>
-                {ENGINES.map((e) => <option key={e.id} value={e.id} disabled={e.needsToken && !MAPBOX_TOKEN}>{e.name}{e.needsToken && !MAPBOX_TOKEN ? ' (needs token)' : ''}</option>)}
-              </select>
-            </label>
-            <label className="mb-3 flex flex-col gap-1.5 text-sm text-ink-muted">Map style
-              <select className={selectCls} value={s.basemap} onChange={(e) => s.set({ basemap: e.target.value as BasemapId })}>
-                <option value="osm">OpenStreetMap</option><option value="positron" disabled={!CARTO_KEY}>Light (CARTO Positron){CARTO_KEY ? '' : ' (needs NEXT_PUBLIC_CARTO_KEY)'}</option><option value="none">No basemap</option>
-              </select>
-            </label>
-            <label className="mb-2 flex flex-col gap-1.5 text-sm text-ink-muted">Theme
-              <select className={selectCls} value={s.theme} onChange={(e) => s.set({ theme: e.target.value as ThemeId })}>
-                <option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option>
-              </select>
-            </label>
-            <div className="divide-y divide-hairline">{MAP_TOGGLES.map(([k, l]) => <Switch key={k} label={l} checked={s.toggles[k]} onChange={() => s.toggle(k)} />)}</div>
-          </Panel>
-          <Panel title="Algorithm">
-            <div className="mb-1.5 text-sm text-ink-muted">Address code length</div>
-            <Segmented mono label="Address code length" value={s.length} onChange={(length) => s.set({ length })} options={CODE_LENGTHS.map((n) => ({ value: n, label: n }))} />
-            <p className="mt-1.5 mb-3.5 text-sm text-ink-muted">Cell: {SIZES[s.length]}</p>
-            <div className="mb-1.5 text-sm text-ink-muted">Show in popup</div>
-            <Segmented label="Show in popup" value={s.display} onChange={(display) => s.set({ display })} options={[{ value: 'full', label: 'Full address' }, { value: 'code', label: 'Address code only' }]} />
-            <div className="mt-2 divide-y divide-hairline">{ALGO_TOGGLES.map(([k, l]) => <Switch key={k} label={l} checked={s.toggles[k]} onChange={() => s.toggle(k)} />)}</div>
-          </Panel>
-          <Panel title="Visualization">
-            <div className="divide-y divide-hairline">
-              {SLIDERS.map(([k, l, min, max, step, f]) => (
-                <Slider key={k} label={l} value={s.visual[k] as number} min={min} max={max} step={step} format={f} onChange={(v) => s.setVisual({ [k]: v })} />
-              ))}
-            </div>
-            <div className="mt-2 flex min-h-11 items-center justify-between gap-3 border-t border-hairline pt-2">
-              <span className="text-[15px]">Selected cell highlight</span>
-              <Segmented label="Selected cell highlight" value={s.visual.highlight} onChange={(highlight) => s.setVisual({ highlight })} options={[{ value: 'blue', label: 'Blue' }, { value: 'navy', label: 'Navy' }]} />
-            </div>
-            <p className="mt-2 text-[13px] text-ink-faint">Coral stays reserved for the selected address dot.</p>
-          </Panel>
+          <Card>
+            <CardHeader><CardTitle>Map</CardTitle></CardHeader>
+            <CardContent>
+              <FieldGroup className="gap-4">
+                <SelectField label="Map library" value={s.engine} items={ENGINE_ITEMS} onValueChange={(engine) => s.set({ engine })} />
+                <SelectField label="Map style" value={s.basemap} items={BASEMAP_ITEMS} onValueChange={(basemap) => s.set({ basemap })} />
+                <SelectField label="Theme" value={s.theme} items={THEME_ITEMS} onValueChange={(theme) => s.set({ theme })} />
+                <FieldSeparator />
+                <div className="flex flex-col">
+                  {MAP_TOGGLES.map(([k, l]) => <SwitchField key={k} label={l} checked={s.toggles[k]} onCheckedChange={() => s.toggle(k)} />)}
+                </div>
+              </FieldGroup>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle>Algorithm</CardTitle></CardHeader>
+            <CardContent>
+              <FieldGroup className="gap-4">
+                <Field>
+                  <FieldLabel>Address code length</FieldLabel>
+                  <OptionGroup mono label="Address code length" value={s.length} onValueChange={(length) => s.set({ length })} options={CODE_LENGTHS.map((n) => ({ value: n, label: n }))} />
+                  <FieldDescription>Cell: {SIZES[s.length]}</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel>Show in popup</FieldLabel>
+                  <OptionGroup label="Show in popup" value={s.display} onValueChange={(display) => s.set({ display })} options={[{ value: 'full', label: 'Full address' }, { value: 'code', label: 'Address code only' }]} />
+                </Field>
+                <FieldSeparator />
+                <div className="flex flex-col">
+                  {ALGO_TOGGLES.map(([k, l]) => <SwitchField key={k} label={l} checked={s.toggles[k]} onCheckedChange={() => s.toggle(k)} />)}
+                </div>
+              </FieldGroup>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle>Visualization</CardTitle></CardHeader>
+            <CardContent>
+              <FieldGroup className="gap-2">
+                {SLIDERS.map(([k, l, min, max, step, f]) => (
+                  <SliderField key={k} label={l} value={s.visual[k] as number} min={min} max={max} step={step} format={f} onValueChange={(v) => s.setVisual({ [k]: v })} />
+                ))}
+                <FieldSeparator />
+                <Field orientation="horizontal" className="justify-between">
+                  <FieldLabel className="font-normal">Selected cell highlight</FieldLabel>
+                  <OptionGroup label="Selected cell highlight" value={s.visual.highlight} onValueChange={(highlight) => s.setVisual({ highlight })} options={[{ value: 'blue', label: 'Blue' }, { value: 'navy', label: 'Navy' }]} />
+                </Field>
+                <FieldDescription>Coral stays reserved for the selected address dot.</FieldDescription>
+              </FieldGroup>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

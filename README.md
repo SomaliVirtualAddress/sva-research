@@ -29,6 +29,15 @@ npm run typecheck
 npm run build       # production build of the core package and the app
 ```
 
+**Exact location on a phone.** Laptops usually have no GPS, so "Use my location" falls back to a Wi-Fi or internet-based guess that can be hundreds of metres or kilometres off. For a real GPS fix:
+
+1. Connect the phone to the same Wi-Fi as the computer.
+2. Run `npm run dev:phone` (serves HTTPS on your network; browsers only share GPS with secure pages).
+3. Find the computer's IP address (`ipconfig` on Windows, the "IPv4 Address" line), then open `https://<that-ip>:3000` on the phone.
+4. The certificate is self-signed: accept the warning, allow location, and tap "Use my location" outdoors.
+
+If Windows Firewall asks about Node.js, allow it on private networks.
+
 Optional: Mapbox. Copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_MAPBOX_TOKEN`.
 
 Rebuilding the boundary data (only needed if the OCHA source changes): `pip install shapely`, then `python data/build_data.py <path to somali-administrative-map/public/data>`.

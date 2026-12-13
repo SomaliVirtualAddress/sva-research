@@ -5,7 +5,7 @@ coverage/
 .env*.local
 *.log
 .DS_Store
-public/vendor/
+apps/web/public/vendor/
 *.tsbuildinfo
 
 # leftovers from a Linux-side install; safe to delete

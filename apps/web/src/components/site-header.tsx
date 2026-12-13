@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 const NAV = [
   { href: '/', label: 'Map Explorer' },
@@ -15,22 +16,22 @@ const NAV = [
 export function SiteHeader() {
   const path = usePathname();
   return (
-    <header className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-hairline bg-surface px-6 py-3">
-      <Link href="/" className="font-heading text-lg font-bold tracking-tight text-ink no-underline">
+    <header className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b bg-background px-6 py-3">
+      <Link href="/" className="font-heading text-lg font-bold tracking-tight">
         SVA Research
       </Link>
-      <nav aria-label="Main" className="flex flex-wrap gap-1 text-sm font-semibold">
+      <nav aria-label="Main" className="flex flex-wrap gap-1">
         {NAV.map((n) => {
           const active = n.href === '/' ? path === '/' : path.startsWith(n.href);
           return (
-            <Link
+            <Button
               key={n.href}
-              href={n.href}
-              aria-current={active ? 'page' : undefined}
-              className={`rounded px-3 py-2.5 no-underline ${active ? 'bg-tint text-ink' : 'text-ink-muted hover:text-ink'}`}
+              variant={active ? 'secondary' : 'ghost'}
+              nativeButton={false}
+              render={<Link href={n.href} aria-current={active ? 'page' : undefined} />}
             >
               {n.label}
-            </Link>
+            </Button>
           );
         })}
       </nav>

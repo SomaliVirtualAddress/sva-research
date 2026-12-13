@@ -2,7 +2,10 @@
 
 import { explain, formatCode, gridSize, type CodeLength } from "@sva/core";
 import { useSettings } from "@/lib/settings";
-import { fmtM } from "./ui";
+import { fmtM } from "@/lib/format";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const n = (x: number) => x.toLocaleString("en");
 
@@ -100,30 +103,32 @@ export function AlgorithmExplorer() {
           <h1 className="mb-2 font-heading text-[44px] leading-[52px] font-bold tracking-[-0.015em]">
             How This Point Becomes an Address Code
           </h1>
-          <p className="max-w-[68ch] text-lg text-ink-muted">
+          <p className="max-w-[68ch] text-lg text-muted-foreground">
             Every number below comes from the real encoder, for the point
             selected on the map. Select another point there and the steps
             recalculate.
           </p>
         </div>
-        <div className="flex flex-wrap gap-6 rounded-[14px] bg-surface-soft px-4.5 py-3.5">
+        <Card size="sm">
+          <CardContent className="flex flex-wrap gap-6">
           <div>
-            <div className="text-xs text-ink-muted">Input</div>
+            <div className="text-xs text-muted-foreground">Input</div>
             <div className="font-mono font-semibold">
               {sel.lat.toFixed(5)}, {sel.lon.toFixed(5)}
             </div>
           </div>
           <div>
-            <div className="text-xs text-ink-muted">Length</div>
+            <div className="text-xs text-muted-foreground">Length</div>
             <div className="font-mono font-semibold">{length}</div>
           </div>
           <div>
-            <div className="text-xs text-ink-muted">Result</div>
+            <div className="text-xs text-muted-foreground">Result</div>
             <div className="font-mono font-bold whitespace-nowrap">
               {formatCode(e.code)}
             </div>
           </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="flex flex-wrap items-start gap-8">
@@ -131,17 +136,17 @@ export function AlgorithmExplorer() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="flex gap-4 border-t border-hairline py-4.5"
+              className="flex gap-4 border-t py-4.5"
             >
-              <div className="grid size-9 flex-none place-items-center rounded-full bg-primary font-heading font-bold text-on-primary">
+              <Badge className="size-9 flex-none rounded-full text-sm font-bold">
                 {i + 1}
-              </div>
+              </Badge>
               <div className="min-w-0 flex-1">
                 <h2 className="mb-1 font-heading text-lg font-bold">
                   {s.title}
                 </h2>
-                <p className="mb-2 text-[15px] text-ink-muted">{s.why}</p>
-                <div className="rounded border border-hairline bg-surface-sunken px-3 py-2.5 font-mono text-sm font-semibold [overflow-wrap:anywhere]">
+                <p className="mb-2 text-[15px] text-muted-foreground">{s.why}</p>
+                <div className="rounded-lg bg-muted px-3 py-2.5 font-mono text-sm font-semibold [overflow-wrap:anywhere]">
                   {s.calc}
                 </div>
               </div>
@@ -150,7 +155,7 @@ export function AlgorithmExplorer() {
         </ol>
         <aside className="flex flex-[1_1_380px] flex-col gap-3">
           <h2 className="font-heading text-[22px] font-bold">Zoom Ladder</h2>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-muted-foreground">
             Each panel zooms into the blue cell of the one before it. Panels are
             drawn square; real cells are not.
           </p>
@@ -194,7 +199,7 @@ export function AlgorithmExplorer() {
                   </svg>
                   <figcaption className="mt-1.5">
                     <div className="font-mono font-bold">{g.code}</div>
-                    <div className="text-[13px] text-ink-muted">{g.size}</div>
+                    <div className="text-[13px] text-muted-foreground">{g.size}</div>
                   </figcaption>
                 </figure>
               );
@@ -206,33 +211,33 @@ export function AlgorithmExplorer() {
       <h2 className="mt-10 mb-3 font-heading text-[28px] font-bold">
         Every Character, Explained
       </h2>
-      <div className="overflow-x-auto rounded-[14px] border border-hairline">
-        <table className="data-table text-[15px]">
-          <thead>
-            <tr>
-              <th scope="col">Position</th>
-              <th scope="col">Role</th>
-              <th scope="col">Digit value</th>
-              <th scope="col">Symbol</th>
-              <th scope="col">Cell after this character (equator)</th>
-            </tr>
-          </thead>
-          <tbody>
+      <Card className="py-0">
+        <Table className="tabular-nums">
+          <TableHeader className="bg-muted/50">
+            <TableRow>
+              <TableHead scope="col" className="px-3">Position</TableHead>
+              <TableHead scope="col" className="px-3">Role</TableHead>
+              <TableHead scope="col" className="px-3">Digit value</TableHead>
+              <TableHead scope="col" className="px-3">Symbol</TableHead>
+              <TableHead scope="col" className="px-3">Cell after this character (equator)</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {chars.map((c) => (
-              <tr key={c.pos} className={c.used ? "" : "text-ink-faint"}>
-                <th scope="row">{c.pos}</th>
-                <td>{c.role}</td>
-                <td>{c.value}</td>
-                <td className="font-mono font-bold">{c.ch}</td>
-                <td>
+              <TableRow key={c.pos} className={c.used ? "" : "text-muted-foreground"}>
+                <TableHead scope="row" className={c.used ? "px-3" : "px-3 text-muted-foreground"}>{c.pos}</TableHead>
+                <TableCell className="px-3">{c.role}</TableCell>
+                <TableCell className="px-3">{c.value}</TableCell>
+                <TableCell className="px-3 font-mono font-bold">{c.ch}</TableCell>
+                <TableCell className="px-3">
                   {c.size}
                   {!c.used && " (beyond the chosen length)"}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </TableBody>
+        </Table>
+      </Card>
     </div>
   );
 }

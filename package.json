@@ -11,9 +11,13 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build --workspace @sva/core && npm run build --workspace web",
     "dev": "npm run build --workspace @sva/core && npm run dev --workspace web",
-    "build:data": "npm run build:data --workspace web"
+    "build:data": "npm run build:data --workspace web",
+    "dev:phone": "npm run build --workspace @sva/core && npm run dev:phone --workspace web"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "shadcn": "^4.24.1"
   }
 }
